@@ -1,0 +1,234 @@
+- generic [active] [ref=e1]:
+  - link "Saltar al contenido" [ref=e2] [cursor=pointer]:
+    - /url: "#principal"
+  - banner [ref=e3]:
+    - link "Corporación Biovital, inicio" [ref=e4] [cursor=pointer]:
+      - /url: "#inicio"
+      - img "Corporación Biovital" [ref=e5]
+    - navigation "Principal" [ref=e6]:
+      - link "Qué hacemos" [ref=e7] [cursor=pointer]:
+        - /url: "#que-hacemos"
+      - link "Cómo funciona" [ref=e8] [cursor=pointer]:
+        - /url: "#como-funciona"
+      - link "Nosotros" [ref=e9] [cursor=pointer]:
+        - /url: "#nosotros"
+      - link "Preguntas" [ref=e10] [cursor=pointer]:
+        - /url: "#preguntas"
+    - link "Solicitar orientación" [ref=e11] [cursor=pointer]:
+      - /url: "#contacto"
+  - main [ref=e12]:
+    - generic [ref=e13]:
+      - generic [ref=e14]:
+        - paragraph [ref=e15]: Corporación sin fines de lucro · Santiago
+        - heading "Salud preventiva y atención integral para quienes más lo necesitan" [level=1] [ref=e17]: Salud preventiva y atención integralpara quienes más lo necesitan
+        - paragraph [ref=e18]: Acompañamos a personas y familias en situación de vulnerabilidad para que accedan a prevención, atención médica, psicológica y social digna y de calidad.
+        - generic [ref=e19]:
+          - link "Solicitar orientación" [ref=e20] [cursor=pointer]:
+            - /url: "#contacto"
+          - generic [ref=e21]: Corporación de derecho privado constituida en 2025
+      - generic [ref=e22]: "[Fotografía real: equipo Biovital en terreno con la comunidad]"
+    - region [ref=e24]:
+      - generic [ref=e25]:
+        - generic [ref=e26]:
+          - paragraph [ref=e27]: El problema
+          - heading "Prevenir a tiempo sigue siendo un privilegio" [level=2] [ref=e28]
+        - generic [ref=e29]:
+          - paragraph [ref=e30]: Muchas personas llegan al sistema de salud cuando la enfermedad ya avanzó. No por descuido, sino porque los controles preventivos, la atención especializada y la orientación quedan lejos de su alcance.
+          - paragraph [ref=e31]: "Biovital existe para acortar esa distancia: llevamos la prevención a la comunidad y acompañamos a cada familia hasta que recibe la atención que necesita."
+    - region [ref=e32]:
+      - paragraph [ref=e33]: Qué hacemos
+      - heading "Seis líneas de trabajo, un mismo propósito" [level=2] [ref=e34]
+      - generic [ref=e35]:
+        - article [ref=e36]:
+          - heading "Acceso a prevención" [level=3] [ref=e38]
+          - paragraph [ref=e39]: Facilitamos prestaciones preventivas y atención especializada a personas que hoy no llegan a ellas.
+        - article [ref=e40]:
+          - heading "Educación en salud" [level=3] [ref=e42]
+          - paragraph [ref=e43]: Campañas sobre hábitos saludables, salud mental y enfermedades transmisibles y crónicas.
+        - article [ref=e44]:
+          - heading "Atención integral" [level=3] [ref=e46]
+          - paragraph [ref=e47]: Programas de atención médica, psicológica y social pensados para cada realidad.
+        - article [ref=e48]:
+          - heading "Acompañamiento a familias" [level=3] [ref=e50]
+          - paragraph [ref=e51]: Orientamos a pacientes y familias en cada paso para acceder a tratamientos y a la salud pública.
+        - article [ref=e52]:
+          - heading "Red comunitaria" [level=3] [ref=e54]
+          - paragraph [ref=e55]: Trabajamos junto a colegios, universidades, organizaciones sociales e instituciones de salud.
+        - article [ref=e56]:
+          - heading "Investigación y formación" [level=3] [ref=e58]
+          - paragraph [ref=e59]: Impulsamos estudios, cursos y divulgación científica que mejoran las políticas de salud.
+    - region "Nuestra convicción" [ref=e60]:
+      - paragraph [ref=e61]:
+        - generic [ref=e62]:
+          - generic [ref=e63]: La
+          - generic [ref=e64]: salud
+          - generic [ref=e65]: digna
+          - generic [ref=e66]: "no"
+          - generic [ref=e67]: debería
+          - generic [ref=e68]: depender
+        - generic [ref=e69]:
+          - generic [ref=e70]: de
+          - generic [ref=e71]: dónde
+          - generic [ref=e72]: naciste
+          - generic [ref=e73]: ni
+          - generic [ref=e74]: de
+          - generic [ref=e75]: cuánto
+          - generic [ref=e76]: tienes.
+    - region [ref=e77]:
+      - paragraph [ref=e78]: Cómo funciona
+      - heading "De la primera consulta a la atención, en tres pasos" [level=2] [ref=e79]
+      - list [ref=e80]:
+        - listitem [ref=e81]:
+          - generic [ref=e82]: "01"
+          - heading "Nos contactas" [level=3] [ref=e83]
+          - paragraph [ref=e84]: Escríbenos o llámanos y cuéntanos qué necesitas tú o tu familia.
+        - listitem [ref=e85]:
+          - generic [ref=e86]: "02"
+          - heading "Evaluamos tu caso" [level=3] [ref=e87]
+          - paragraph [ref=e88]: Nuestro equipo revisa tu situación y define el apoyo médico, psicológico o social adecuado.
+        - listitem [ref=e89]:
+          - generic [ref=e90]: "03"
+          - heading "Te acompañamos" [level=3] [ref=e91]
+          - paragraph [ref=e92]: Te conectamos con la atención y seguimos a tu lado durante todo el proceso.
+    - region [ref=e93]:
+      - generic [ref=e94]:
+        - generic [ref=e95]:
+          - paragraph [ref=e96]: Nosotros
+          - heading "Una corporación al servicio de la comunidad" [level=2] [ref=e97]
+          - paragraph [ref=e98]: Corporación Biovital nace en Santiago en 2025 como organización de derecho privado sin fines de lucro. Todo lo que recibimos se destina a nuestros fines y a ampliar el alcance de nuestros programas.
+        - list [ref=e99]:
+          - listitem [ref=e100]:
+            - strong [ref=e101]: Universalidad
+            - text: Igualdad de oportunidades para acceder a una atención digna, sin importar la situación social o económica.
+          - listitem [ref=e102]:
+            - strong [ref=e103]: Transparencia
+            - text: Informamos a la comunidad y al Estado sobre nuestro trabajo y el uso de nuestros recursos.
+          - listitem [ref=e104]:
+            - strong [ref=e105]: Sostenibilidad
+            - text: Construimos alianzas para que cada programa continúe y crezca en el tiempo.
+    - region [ref=e106]:
+      - heading "Preguntas frecuentes" [level=2] [ref=e107]
+      - generic [ref=e108]:
+        - group [ref=e109]:
+          - generic "¿Quién puede recibir apoyo de Biovital?" [ref=e110] [cursor=pointer]:
+            - text: ¿Quién puede recibir apoyo de Biovital?
+            - generic [aria-hidden] [ref=e111]: +
+        - group [ref=e112]:
+          - generic "¿Qué tipo de apoyo entregan?" [ref=e113] [cursor=pointer]:
+            - text: ¿Qué tipo de apoyo entregan?
+            - generic [aria-hidden] [ref=e114]: +
+        - group [ref=e115]:
+          - generic "¿Biovital tiene fines de lucro?" [ref=e116] [cursor=pointer]:
+            - text: ¿Biovital tiene fines de lucro?
+            - generic [aria-hidden] [ref=e117]: +
+        - group [ref=e118]:
+          - generic "¿Cómo puedo ser socio?" [ref=e119] [cursor=pointer]:
+            - text: ¿Cómo puedo ser socio?
+            - generic [aria-hidden] [ref=e120]: +
+        - group [ref=e121]:
+          - generic "¿Trabajan con colegios, universidades u otras instituciones?" [ref=e122] [cursor=pointer]:
+            - text: ¿Trabajan con colegios, universidades u otras instituciones?
+            - generic [aria-hidden] [ref=e123]: +
+        - group [ref=e124]:
+          - generic "¿Dónde operan?" [ref=e125] [cursor=pointer]:
+            - text: ¿Dónde operan?
+            - generic [aria-hidden] [ref=e126]: +
+    - region [ref=e127]:
+      - generic [ref=e128]:
+        - generic [ref=e129]:
+          - heading "Da el primer paso hacia una atención digna" [level=2] [ref=e130]
+          - paragraph [ref=e131]: Completa el formulario y una persona de nuestro equipo te contactará para conocer tu caso. Si prefieres, escríbenos directo.
+          - generic [ref=e132]:
+            - link [ref=e133] [cursor=pointer]:
+              - /url: https://wa.me/56900000000
+              - generic [ref=e137]:
+                - strong [ref=e138]: WhatsApp
+                - text: "[+56 9 0000 0000]"
+            - link [ref=e139] [cursor=pointer]:
+              - /url: mailto:contacto@biovital.cl
+              - generic [ref=e143]:
+                - strong [ref=e144]: Correo
+                - text: "[contacto@biovital.cl]"
+            - paragraph [ref=e145]: Santiago, Región Metropolitana
+        - form [ref=e147]:
+          - generic [ref=e148]:
+            - heading "Solicita orientación" [level=3] [ref=e149]
+            - paragraph [ref=e150]: Los campos marcados con * son obligatorios.
+          - generic [ref=e151]:
+            - generic [ref=e152]: Nombre completo *
+            - textbox "Nombre completo *" [ref=e153]
+          - generic [ref=e154]:
+            - generic [ref=e155]:
+              - generic [ref=e156]: WhatsApp
+              - textbox "WhatsApp" [ref=e157]:
+                - /placeholder: +56 9
+            - generic [ref=e158]:
+              - generic [ref=e159]: Correo
+              - textbox "Correo" [ref=e160]
+          - generic [ref=e161]:
+            - generic [ref=e162]:
+              - generic [ref=e163]: Comuna
+              - textbox "Comuna" [ref=e164]
+            - generic [ref=e165]:
+              - generic [ref=e166]: ¿Qué tipo de apoyo buscas?
+              - combobox "¿Qué tipo de apoyo buscas?" [ref=e167]:
+                - option "Selecciona una opción" [selected]
+                - option "Prevención y controles"
+                - option "Atención médica"
+                - option "Apoyo psicológico"
+                - option "Apoyo social"
+                - option "Orientación para tratamientos"
+                - option "No estoy seguro"
+          - generic [ref=e168]:
+            - generic [ref=e169]:
+              - generic [ref=e170]: RUT
+              - textbox "RUT" [ref=e171]:
+                - /placeholder: 12.345.678-9
+            - generic [ref=e172]:
+              - generic [ref=e173]: Fecha de nacimiento
+              - textbox "Fecha de nacimiento" [ref=e174]
+          - generic [ref=e175]:
+            - generic [ref=e176]:
+              - generic [ref=e177]: Sexo
+              - combobox "Sexo" [ref=e178]:
+                - option "Selecciona" [selected]
+                - option "Femenino"
+                - option "Masculino"
+                - option "Otro / Prefiero no decir"
+            - generic [ref=e179]:
+              - generic [ref=e180]: Previsión de salud
+              - combobox "Previsión de salud" [ref=e181]:
+                - option "Selecciona" [selected]
+                - option "FONASA"
+                - option "ISAPRE"
+                - option "Particular"
+                - option "Otra"
+          - generic [ref=e182]:
+            - generic [ref=e183]: Antecedentes de salud (enfermedades, cirugías)
+            - textbox "Antecedentes de salud (enfermedades, cirugías)" [ref=e184]
+          - generic [ref=e185]:
+            - generic [ref=e186]:
+              - generic [ref=e187]: Medicamentos actuales
+              - textbox "Medicamentos actuales" [ref=e188]
+            - generic [ref=e189]:
+              - generic [ref=e190]: Alergias
+              - textbox "Alergias" [ref=e191]
+          - generic [ref=e192]:
+            - generic [ref=e193]: Motivo de consulta
+            - textbox "Motivo de consulta" [ref=e194]
+            - generic [ref=e195]: No incluyas datos de terceros.
+          - generic [ref=e197]:
+            - checkbox "Autorizo a Corporación Biovital a usar estos datos solo para contactarme y orientarme, según su política de privacidad. *" [ref=e198]
+            - generic [ref=e199]:
+              - text: Autorizo a Corporación Biovital a usar estos datos solo para contactarme y orientarme, según su
+              - link "política de privacidad" [ref=e200] [cursor=pointer]:
+                - /url: "#"
+              - text: . *
+          - button "Enviar solicitud" [ref=e201] [cursor=pointer]
+  - contentinfo [ref=e202]:
+    - generic [ref=e203]: © 2025 Corporación Biovital
+    - generic [ref=e204]:
+      - link "Política de privacidad" [ref=e205] [cursor=pointer]:
+        - /url: "#"
+      - link "Términos de uso" [ref=e206] [cursor=pointer]:
+        - /url: "#"
