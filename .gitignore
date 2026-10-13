@@ -1,2 +1,4 @@
 .atl/
 .claude/
+.playwright-mcp/
+*.png
