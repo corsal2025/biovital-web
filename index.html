@@ -143,6 +143,14 @@ textarea.input{resize:vertical}
 .talk .by{font-size:14px;font-weight:600;color:var(--violet);text-transform:uppercase;letter-spacing:.06em}
 .social{display:flex;gap:16px;flex-wrap:wrap;margin-top:32px}
 .social a{color:inherit;font-weight:600}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:48px;padding:0;list-style:none}
+.gallery button{display:block;width:100%;padding:0;border:0;border-radius:12px;overflow:hidden;cursor:zoom-in;background:var(--mist)}
+.gallery img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform 300ms var(--ease)}
+.gallery button:hover img,.gallery button:focus-visible img{transform:scale(1.04)}
+.lightbox{padding:0;border:0;background:transparent;max-width:min(1100px,94vw)}
+.lightbox::backdrop{background:rgba(10,10,25,.85)}
+.lightbox img{display:block;max-width:100%;max-height:86vh;border-radius:12px}
+.lightbox button{position:absolute;top:8px;right:8px;width:40px;height:40px;border:0;border-radius:50%;background:#fff;font-size:22px;cursor:pointer}
 .footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding:24px var(--pad-x);font-size:14px;line-height:20px;color:var(--soft)}
 .footer span{display:flex;gap:24px}
 
@@ -275,6 +283,17 @@ textarea.input{resize:vertical}
       <p>Herramientas prácticas para cuidar la salud mental, reconocer señales de alerta y pedir ayuda a tiempo.</p>
     </article>
   </div>
+  <ul class="gallery reveal" aria-label="Fotos de nuestras charlas">
+    <li><button type="button" data-full="assets/galeria/charla-1.jpg"><img src="assets/galeria/charla-1.jpg" alt="Charla con vecinos y vecinas en sede comunitaria" width="1200" height="900" loading="lazy"></button></li>
+    <li><button type="button" data-full="assets/galeria/charla-2.jpg"><img src="assets/galeria/charla-2.jpg" alt="Equipo presentando la charla frente al público" width="1200" height="900" loading="lazy"></button></li>
+    <li><button type="button" data-full="assets/galeria/charla-3.jpg"><img src="assets/galeria/charla-3.jpg" alt="Expositoras y expositor durante la charla" width="1200" height="900" loading="lazy"></button></li>
+    <li><button type="button" data-full="assets/galeria/charla-4.jpg"><img src="assets/galeria/charla-4.jpg" alt="Asistentes escuchando la presentación" width="1200" height="900" loading="lazy"></button></li>
+    <li><button type="button" data-full="assets/galeria/charla-5.jpg"><img src="assets/galeria/charla-5.jpg" alt="Vista general de la sala durante la charla" width="1200" height="900" loading="lazy"></button></li>
+  </ul>
+  <dialog class="lightbox" id="lightbox" aria-label="Foto ampliada">
+    <img alt="">
+    <button type="button" aria-label="Cerrar">&times;</button>
+  </dialog>
   <p class="social">¿Quieres una charla en tu organización? Síguenos y escríbenos:
     <a href="https://www.instagram.com/biovitalcorp/" target="_blank" rel="noopener">Instagram @biovitalcorp</a>
     <a href="https://www.facebook.com/profile.php?id=61577816039223" target="_blank" rel="noopener">Facebook</a>
@@ -526,6 +545,22 @@ textarea.input{resize:vertical}
       var target = document.querySelector(link.getAttribute('href'));
       if (target) navObserver.observe(target);
     });
+  }
+
+  /* Gallery lightbox */
+  var lightbox = document.getElementById('lightbox');
+  if (lightbox && lightbox.showModal) {
+    var lightboxImg = lightbox.querySelector('img');
+    document.querySelectorAll('.gallery button').forEach(function (button) {
+      button.addEventListener('click', function () {
+        var thumb = button.querySelector('img');
+        lightboxImg.src = button.getAttribute('data-full');
+        lightboxImg.alt = thumb.alt;
+        lightbox.showModal();
+      });
+    });
+    lightbox.querySelector('button').addEventListener('click', function () { lightbox.close(); });
+    lightbox.addEventListener('click', function (event) { if (event.target === lightbox) lightbox.close(); });
   }
 
   /* Lead form */
