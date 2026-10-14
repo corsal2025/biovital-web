@@ -133,9 +133,20 @@ textarea.input{resize:vertical}
 .success p{margin:0;color:var(--muted)}
 [hidden]{display:none !important}
 
-.team-photo{margin:48px 0 0;border-radius:24px;overflow:hidden}
-.team-photo img{display:block;width:100%;height:auto;aspect-ratio:16/8;object-fit:cover;object-position:center 72%}
-.team-photo figcaption{padding:12px 4px 0;font-size:14px;line-height:20px;color:var(--muted)}
+.carousel{position:relative;margin:48px 0 0}
+.carousel-viewport{overflow:hidden;border-radius:24px}
+.carousel-track{display:flex;transition:transform 500ms var(--ease);touch-action:pan-y}
+@media (prefers-reduced-motion:reduce){.carousel-track{transition:none}}
+.carousel-slide{flex:0 0 100%;margin:0;position:relative}
+.carousel-slide img{display:block;width:100%;aspect-ratio:16/8;object-fit:cover}
+.carousel-slide figcaption{position:absolute;left:0;right:0;bottom:0;padding:32px 24px 16px;font-size:14px;line-height:20px;color:#fff;background:linear-gradient(transparent,rgba(10,10,25,.7))}
+.carousel-btn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.9);color:var(--text);font-size:22px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.carousel-btn:hover{background:#fff}
+.carousel-btn.prev{left:12px}.carousel-btn.next{right:12px}
+.carousel-dots{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.carousel-dots button{width:10px;height:10px;padding:0;border:0;border-radius:50%;background:var(--field);cursor:pointer}
+.carousel-dots button[aria-current="true"]{background:var(--violet);width:24px;border-radius:5px}
+@media (max-width:600px){.carousel-slide img{aspect-ratio:4/3}}
 .talks{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:48px}
 .talk{padding:32px;border-radius:16px;background:var(--mist);border-top:4px solid var(--violet)}
 .talk h3{margin:8px 0 12px;font-size:22px;line-height:30px}
@@ -261,10 +272,19 @@ textarea.input{resize:vertical}
       <li><strong>Sostenibilidad</strong><span>Construimos alianzas para que cada programa continúe y crezca en el tiempo.</span></li>
     </ul>
   </div>
-  <figure class="team-photo reveal">
-    <img src="assets/equipo-biovital.jpg" alt="Equipo de Corporación Biovital junto a Fundación Rescata en una de sus jornadas" width="1280" height="960" loading="lazy">
-    <figcaption>Nuestro equipo junto a Fundación Rescata.</figcaption>
-  </figure>
+  <div class="carousel reveal" role="region" aria-roledescription="carrusel" aria-label="Fotos de Corporación Biovital">
+    <div class="carousel-viewport"><div class="carousel-track">
+      <figure class="carousel-slide" aria-label="1 de 6"><img src="assets/equipo-biovital.jpg" alt="Nuestro equipo junto a Fundación Rescata" style="object-position:center 72%" ><figcaption>Nuestro equipo junto a Fundación Rescata</figcaption></figure>
+      <figure class="carousel-slide" aria-label="2 de 6"><img src="assets/galeria/charla-1.jpg" alt="Charla con la comunidad" style="object-position:center" loading="lazy"><figcaption>Charla con la comunidad</figcaption></figure>
+      <figure class="carousel-slide" aria-label="3 de 6"><img src="assets/galeria/charla-2.jpg" alt="Presentación frente al público" style="object-position:center" loading="lazy"><figcaption>Presentación frente al público</figcaption></figure>
+      <figure class="carousel-slide" aria-label="4 de 6"><img src="assets/galeria/charla-3.jpg" alt="Expositores durante la charla" style="object-position:center" loading="lazy"><figcaption>Expositores durante la charla</figcaption></figure>
+      <figure class="carousel-slide" aria-label="5 de 6"><img src="assets/galeria/charla-4.jpg" alt="Asistentes escuchando la presentación" style="object-position:center" loading="lazy"><figcaption>Asistentes escuchando la presentación</figcaption></figure>
+      <figure class="carousel-slide" aria-label="6 de 6"><img src="assets/galeria/charla-5.jpg" alt="Vista general de la sala" style="object-position:center" loading="lazy"><figcaption>Vista general de la sala</figcaption></figure>
+    </div></div>
+    <button class="carousel-btn prev" type="button" aria-label="Foto anterior">&#8249;</button>
+    <button class="carousel-btn next" type="button" aria-label="Foto siguiente">&#8250;</button>
+    <div class="carousel-dots"></div>
+  </div>
 </section>
 
 <section id="charlas" class="section" aria-labelledby="charlas-t">
@@ -545,6 +565,53 @@ textarea.input{resize:vertical}
       var target = document.querySelector(link.getAttribute('href'));
       if (target) navObserver.observe(target);
     });
+  }
+
+  /* Photo carousel */
+  var carousel = document.querySelector('.carousel');
+  if (carousel) {
+    var CAROUSEL_INTERVAL_MS = 5000;
+    var track = carousel.querySelector('.carousel-track');
+    var slides = track.children;
+    var dots = carousel.querySelector('.carousel-dots');
+    var currentSlide = 0;
+    var timer = null;
+    var markDot = function () {
+      Array.prototype.forEach.call(dots.children, function (dot, i) {
+        dot.setAttribute('aria-current', String(i === currentSlide));
+      });
+    };
+    var goTo = function (index) {
+      currentSlide = (index + slides.length) % slides.length;
+      track.style.transform = 'translateX(' + (-100 * currentSlide) + '%)';
+      markDot();
+    };
+    Array.prototype.forEach.call(slides, function (_, i) {
+      var dot = document.createElement('button');
+      dot.type = 'button';
+      dot.setAttribute('aria-label', 'Ver foto ' + (i + 1));
+      dot.addEventListener('click', function () { goTo(i); });
+      dots.appendChild(dot);
+    });
+    var SWIPE_MIN_PX = 40;
+    var touchStartX = null;
+    track.addEventListener('touchstart', function (event) { touchStartX = event.touches[0].clientX; }, { passive: true });
+    track.addEventListener('touchend', function (event) {
+      if (touchStartX === null) return;
+      var delta = event.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(delta) > SWIPE_MIN_PX) goTo(currentSlide + (delta < 0 ? 1 : -1));
+      touchStartX = null;
+    });
+    carousel.querySelector('.prev').addEventListener('click', function () { goTo(currentSlide - 1); });
+    carousel.querySelector('.next').addEventListener('click', function () { goTo(currentSlide + 1); });
+    var stop = function () { clearInterval(timer); timer = null; };
+    var start = function () { if (!reduceMotion && !timer) timer = setInterval(function () { goTo(currentSlide + 1); }, CAROUSEL_INTERVAL_MS); };
+    carousel.addEventListener('mouseenter', stop);
+    carousel.addEventListener('mouseleave', start);
+    carousel.addEventListener('focusin', stop);
+    carousel.addEventListener('touchstart', stop, { passive: true });
+    goTo(0);
+    start();
   }
 
   /* Gallery lightbox */
