@@ -2,3 +2,5 @@
 .claude/
 .playwright-mcp/
 *.png
+add-ecc.js
+add-rea.js
