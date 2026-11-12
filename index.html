@@ -52,7 +52,7 @@ h2.title{margin:0 0 48px;max-width:680px;font-size:36px;line-height:40px;font-we
 .btn-sm{font-size:14px;line-height:20px}
 
 /* Header */
-.header{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding:16px var(--pad-x);background:rgba(255,255,255,.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.header{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding:16px var(--pad-x);background:rgba(255,255,255,.94);backdrop-filter:blur(20px) saturate(125%);border-bottom:1px solid var(--line);box-shadow:0 8px 32px rgba(22,34,58,.04)}
 .header img{height:56px;width:auto;display:block}
 .nav{display:flex;align-items:center;gap:4px;font-size:14px;line-height:20px;font-weight:600;color:#3B4157}
 .nav a{padding:10px 12px;border-radius:10px;white-space:nowrap}
@@ -76,7 +76,10 @@ section[id]{scroll-margin-top:100px}
 }
 
 /* Hero */
-.hero{display:flex;align-items:center;min-height:720px;color:#FFFFFF;background:linear-gradient(90deg,rgba(22,34,58,.97) 0%,rgba(38,39,67,.9) 38%,rgba(38,39,67,.48) 64%,rgba(22,34,58,.14) 100%),url("assets/fondo-biovital.webp") center/cover no-repeat}
+.hero{position:relative;isolation:isolate;display:flex;align-items:center;min-height:720px;color:#FFFFFF;background:linear-gradient(90deg,rgba(22,34,58,.97) 0%,rgba(38,39,67,.9) 38%,rgba(38,39,67,.48) 64%,rgba(22,34,58,.14) 100%),url("assets/fondo-biovital.webp") center/cover no-repeat}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:140px;background:linear-gradient(transparent,var(--navy));pointer-events:none;z-index:-1}
+.hero+.section.mist{--text:#F5F4F9;--muted:#D8D5E8;color:#F5F4F9;background:linear-gradient(var(--navy),#10192D)}
+.hero+.section.mist .eyebrow{color:#C3BFDC}
 .hero-copy{width:100%;max-width:680px;min-width:0}
 .hero .eyebrow{color:#E2DFF1}
 .hero h1{margin:0 0 24px;max-width:680px;font-size:56px;line-height:1.08;font-weight:700;letter-spacing:-0.02em;color:#FFFFFF}
@@ -98,6 +101,38 @@ section[id]{scroll-margin-top:100px}
 @media (max-width:1000px){.wellbeing .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wellbeing .card:nth-child(3n+2){translate:none}}
 @media (max-width:768px){.wellbeing{background-attachment:scroll;background-position:65% center}.wellbeing .title{margin-bottom:40px}.wellbeing .grid{grid-template-columns:minmax(0,1fr);gap:24px}.wellbeing .card{min-height:0;padding:24px}}
 @media (prefers-reduced-motion:reduce){.wellbeing{background-attachment:scroll}.wellbeing .card:nth-child(3n+2){translate:none}}
+
+/* Local particle story: readable and decorative before JavaScript loads. */
+.motion-story{position:relative;background:#10192d;color:#fff}
+.motion-stage{position:relative;min-height:740px;overflow:hidden;isolation:isolate;background:linear-gradient(#10192D,transparent 30%),radial-gradient(ellipse at 70% 50%,#2e294c 0%,#172139 43%,#10192d 76%)}
+.motion-story.is-ready{height:260svh}
+.motion-story.is-ready .motion-stage{position:sticky;top:0;height:100svh;min-height:600px}
+.motion-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.motion-copy{position:relative;max-width:550px;padding:180px 0 150px;margin-left:var(--pad-x)}
+.motion-copy .eyebrow{color:#c3bfdc}
+.motion-copy h2{margin:0 0 28px;font-size:clamp(40px,4.5vw,66px);line-height:1.06;letter-spacing:-.035em;max-width:490px}
+.motion-copy>p:not(.eyebrow){max-width:340px;color:#d8d5e8;font-size:18px;line-height:1.65}
+.motion-link{display:inline-flex;align-items:center;gap:24px;min-height:44px;margin-top:24px;font-size:14px;font-weight:600;color:#f1c18e;border-bottom:1px solid #9c795a}
+.motion-link:focus-visible{outline-color:#f1c18e}
+.motion-steps{position:absolute;inset:auto var(--pad-x) 44px;display:flex;justify-content:space-between;gap:16px;padding-top:20px;border-top:1px solid #ffffff26;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#a9a9c1}
+.motion-steps span{display:flex;align-items:center;gap:12px;transition:color .3s}
+.motion-steps b{font-weight:500;color:#d0a16f}
+.motion-story[data-motion-state="0"] .motion-steps span:nth-child(1),.motion-story[data-motion-state="1"] .motion-steps span:nth-child(2),.motion-story[data-motion-state="2"] .motion-steps span:nth-child(3){color:#fff}
+.motion-progress{position:fixed;left:0;top:0;width:3px;height:100%;background:#ded9ee2b;z-index:6;pointer-events:none;opacity:0;transition:opacity .25s}
+.motion-progress.is-visible{opacity:1}
+.motion-progress span{display:block;height:100%;background:linear-gradient(#b6a4f0,#e2a869);transform:scaleY(0);transform-origin:top}
+@media(max-width:768px){
+ .motion-stage{min-height:780px;background:linear-gradient(#10192D,transparent 30%),radial-gradient(ellipse at 50% 61%,#2e294c,#10192d 72%)}
+ .motion-story.is-ready .motion-stage{min-height:700px}
+ .motion-copy{margin:0;padding:112px var(--pad-x) 0;max-width:none}
+ .motion-copy h2{font-size:40px;max-width:330px;margin-bottom:16px}
+ .motion-copy>p:not(.eyebrow){font-size:16px;line-height:1.55;max-width:330px}
+ .motion-link{margin-top:8px}
+ .motion-steps{bottom:28px;gap:8px;font-size:10px;letter-spacing:.02em}
+ .motion-steps span{gap:5px}
+}
+@media(prefers-reduced-motion:reduce){.motion-story.is-ready{height:auto}.motion-story.is-ready .motion-stage{position:relative;height:auto;min-height:740px}.motion-steps span,.motion-progress{transition:none}}
+@media(max-height:699px){.motion-story.is-ready{height:auto}.motion-story.is-ready .motion-stage{position:relative;height:780px;min-height:0}}
 
 /* Cards */
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
@@ -267,6 +302,19 @@ textarea.input{resize:vertical}
   </div>
 </section>
 
+<section id="biovital-motion" class="motion-story" aria-labelledby="motion-title">
+  <div class="motion-stage">
+    <canvas class="motion-canvas" aria-hidden="true"></canvas>
+    <div class="motion-copy">
+      <p class="eyebrow"><span class="diamond" aria-hidden="true"></span>Personas · Comunidad · Bienestar</p>
+      <h2 id="motion-title">El bienestar<br>nos conecta.</h2>
+      <p>Cada persona cuenta. Cada vínculo nos acerca a una comunidad más saludable.</p>
+      <a class="motion-link" href="#que-hacemos">Descubre nuestras áreas de apoyo <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="motion-steps" aria-hidden="true"><span><b>01</b> Personas</span><span><b>02</b> Comunidad</span><span><b>03</b> Bienestar</span></div>
+  </div>
+</section>
+
 <section id="que-hacemos" class="section wellbeing" aria-labelledby="que-hacemos-t">
   <p class="eyebrow">Qué hacemos</p>
   <h2 id="que-hacemos-t" class="title">Seis líneas de trabajo, un mismo propósito</h2>
@@ -395,6 +443,7 @@ textarea.input{resize:vertical}
   <span><a href="privacidad.html">Política de privacidad</a><a href="terminos.html">Términos de uso</a></span>
 </footer>
 
+<script src="assets/biovital-motion.js" defer></script>
 <script>
 (function () {
   'use strict';
